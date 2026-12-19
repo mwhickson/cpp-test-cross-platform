@@ -6,6 +6,10 @@ A simple, cross-platform (Linux, Windows) C/C++ project template using Meson for
 
 Gemini set me up. All me from there on out (well, no "vibe coding" anyway)...
 
+Copilot joined the party for some clean-up and guidance...
+
+I'm trying to avoid vibe coding for the project, but it's not an anti-AI or "pure" attempt at a template... I don't know enough, or have strong enough opinions, at this point for that to be the case.
+
 ## Setup
 
 ```bash
@@ -21,7 +25,7 @@ sudo apt install -y meson ninja-build pkg-config clang clangd clang-format lldb 
 {
   "mesonbuild.configureOnOpen": true,
   "clangd.arguments": [
-    "--compile-commands-dir=build-linux",
+    "--compile-commands-dir=builddir",
     "--background-index",
     "--header-insertion=iwyu"
   ]
@@ -91,7 +95,7 @@ cpu = 'x86_64'
 endian = 'little'
 EOF
 
-meson setup build-linux && meson compile -C build-linux && meson test -C build-linux
+meson setup builddir && meson compile -C builddir && meson test -C builddir
 meson setup build-win64 --cross-file cross/win64.ini && meson compile -C build-win64 && meson test -C build-win64
 ```
 

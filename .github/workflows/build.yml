@@ -18,9 +18,9 @@ jobs:
 
       - name: Configure and build Linux
         run: |
-          meson setup build-linux
-          meson compile -C build-linux
-          meson test -C build-linux --print-errorlogs
+          meson setup builddir
+          meson compile -C builddir
+          meson test -C builddir --print-errorlogs
 
       - name: Configure and build Windows
         run: |

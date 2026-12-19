@@ -1,8 +1,9 @@
 {
     "mesonbuild.configureOnOpen": true,
     "clangd.arguments": [
-        "--compile-commands-dir=build-linux",
+        "--compile-commands-dir=builddir",
         "--background-index",
         "--header-insertion=iwyu"
-    ]
+    ],
+    "C_Cpp.default.configurationProvider": "mesonbuild.mesonbuild"
 }
