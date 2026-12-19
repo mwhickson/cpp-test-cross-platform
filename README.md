@@ -19,7 +19,7 @@ sudo apt install -y meson ninja-build pkg-config clang clangd clang-format lldb 
 
 ```json
 {
-  "C_Cpp.intelliSenseEngine": "disabled",
+  "mesonbuild.configureOnOpen": true,
   "clangd.arguments": [
     "--compile-commands-dir=build-linux",
     "--background-index",
@@ -30,7 +30,7 @@ sudo apt install -y meson ninja-build pkg-config clang clangd clang-format lldb 
 
 ### Meson
 
-`cross/win64.ini`
+Create [cross/win64.ini](cross/win64.ini):
 
 ```ini
 [binaries]
@@ -39,6 +39,10 @@ cpp = 'x86_64-w64-mingw32-g++'
 ar = 'x86_64-w64-mingw32-ar'
 strip = 'x86_64-w64-mingw32-strip'
 windres = 'x86_64-w64-mingw32-windres'
+exe_wrapper = 'wine64'
+
+[properties]
+needs_exe_wrapper = true
 
 [host_machine]
 system = 'windows'
@@ -56,17 +60,43 @@ cat << 'EOF' > main.c
 int main(void) { puts("hello from both worlds"); return 0; }
 EOF
 cat << 'EOF' > meson.build
-project('smoke', 'c', default_options: ['c_std=c11', 'warning_level=3'])
-executable('smoke', 'main.c')
+project(
+  'smoke',
+  'c',
+  version: '0.1.0',
+  license: 'MIT',
+  default_options: ['c_std=c11', 'warning_level=3'],
+)
+smoke = executable('smoke', 'main.c')
+test('smoke', smoke)
 EOF
 
-meson setup build-linux && meson compile -C build-linux && ./build-linux/smoke
-meson setup build-win64 --cross-file ~/.config/meson/cross/win64.ini && meson compile -C build-win64 && wine64 ./build-win64/smoke.exe
+mkdir -p cross
+cat << 'EOF' > cross/win64.ini
+[binaries]
+c = 'x86_64-w64-mingw32-gcc'
+cpp = 'x86_64-w64-mingw32-g++'
+ar = 'x86_64-w64-mingw32-ar'
+strip = 'x86_64-w64-mingw32-strip'
+windres = 'x86_64-w64-mingw32-windres'
+exe_wrapper = 'wine64'
+
+[properties]
+needs_exe_wrapper = true
+
+[host_machine]
+system = 'windows'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+EOF
+
+meson setup build-linux && meson compile -C build-linux && meson test -C build-linux
+meson setup build-win64 --cross-file cross/win64.ini && meson compile -C build-win64 && meson test -C build-win64
 ```
 
 ## Ongoing Compilation
 
 ```bash
-meson compile -C build-linux
-meson compile -C build-win64
+./build.sh
 ```

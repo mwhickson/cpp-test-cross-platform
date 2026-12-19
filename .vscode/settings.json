@@ -1,0 +1,8 @@
+{
+    "mesonbuild.configureOnOpen": true,
+    "clangd.arguments": [
+        "--compile-commands-dir=build-linux",
+        "--background-index",
+        "--header-insertion=iwyu"
+    ]
+}
