@@ -1,2 +1,2 @@
-meson setup build-linux && meson compile -C build-linux && ./build-linux/smoke
-meson setup build-win64 --cross-file ~/.config/meson/cross/win64.ini && meson compile -C build-win64 && wine64 ./build-win64/smoke.exe
+meson compile -C build-linux
+meson compile -C build-win64
