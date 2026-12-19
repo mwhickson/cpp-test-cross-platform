@@ -1,0 +1,79 @@
+# ==========================================
+# Meson Build System
+# ==========================================
+# Common build directories (Meson enforces out-of-source builds)
+/build/
+/builddir/
+/build-*/
+/_build/
+
+# Meson subprojects (ignore downloaded wraps, but keep your .wrap files!)
+/subprojects/*
+!/subprojects/*.wrap
+!/subprojects/packagefiles/
+
+# Meson test logs & temporary caches
+meson-logs/
+meson-private/
+meson-info/
+meson-test-run.*
+
+# ==========================================
+# Visual Studio Code
+# ==========================================
+.vscode/*
+# Uncomment the lines below if you want to share team settings/tasks/extensions:
+# !.vscode/settings.json
+# !.vscode/tasks.json
+# !.vscode/launch.json
+# !.vscode/extensions.json
+*.code-workspace
+
+# ==========================================
+# C++ Compiled Artifacts & Debug Symbols
+# ==========================================
+# Prerequisites & Dependency files
+*.d
+
+# Object files
+*.o
+*.obj
+*.ko
+*.elf
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Libraries (Static & Dynamic)
+*.lib
+*.a
+*.la
+*.lo
+*.dll
+*.so
+*.so.*
+*.dylib
+
+# Executables & Debug Symbols
+*.exe
+*.out
+*.app
+*.pdb
+*.ilk
+*.exp
+*.dSYM/
+
+# ==========================================
+# Clangd / IntelliSense / Linters
+# ==========================================
+.cache/
+compile_commands.json
+
+# ==========================================
+# OS-Specific & Temp Files
+# ==========================================
+.DS_Store
+Thumbs.db
+*~
+*.swp
